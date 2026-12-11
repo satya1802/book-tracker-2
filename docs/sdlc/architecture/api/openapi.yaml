@@ -2,6 +2,333 @@
 openapi: 3.1.0
 info:
   title: Book tracker 1
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /auth/login:
+    post:
+      summary: Sign in with email and password; returns opaque session token in the
+        body on success, generic invalid-credentials messag
+      description: Sign in with email and password; returns opaque session token in
+        the body on success, generic invalid-credentials message otherwise.
+      operationId: post_auth_login
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ email, password }'
+      responses:
+        '200':
+          description: '{ token, user: { id, email } }'
+  /auth/logout:
+    post:
+      summary: Revoke the current session so the user must sign in again.
+      description: Revoke the current session so the user must sign in again.
+      operationId: post_auth_logout
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: empty
+      responses:
+        '200':
+          description: 204 No Content
+      security:
+      - bearerAuth: []
+  /auth/me:
+    get:
+      summary: Return the signed-in user; validates the session is not expired or
+        revoked.
+      description: Return the signed-in user; validates the session is not expired
+        or revoked.
+      operationId: get_auth_me
+      parameters: []
+      responses:
+        '200':
+          description: '{ id, email }'
+      security:
+      - bearerAuth: []
+  /auth/password-reset/confirm:
+    post:
+      summary: Set a new password using a one-time reset token.
+      description: Set a new password using a one-time reset token.
+      operationId: post_auth_password_reset_confirm
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ token, password }'
+      responses:
+        '200':
+          description: '{ status: ''reset'' }'
+  /auth/password-reset/request:
+    post:
+      summary: Send a password-reset email via SMTP; always returns success to avoid
+        leaking account existence.
+      description: Send a password-reset email via SMTP; always returns success to
+        avoid leaking account existence.
+      operationId: post_auth_password_reset_request
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ email }'
+      responses:
+        '200':
+          description: '{ status: ''sent'' }'
+  /auth/register:
+    post:
+      summary: Create an account with email and password; validates format/strength,
+        rejects duplicate email generically, starts an emp
+      description: Create an account with email and password; validates format/strength,
+        rejects duplicate email generically, starts an empty private library and issues
+        a session.
+      operationId: post_auth_register
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ email, password }'
+      responses:
+        '200':
+          description: '{ token, user: { id, email } }'
+  /auth/verify-email:
+    post:
+      summary: Confirm an account email using a one-time token sent by SMTP.
+      description: Confirm an account email using a one-time token sent by SMTP.
+      operationId: post_auth_verify_email
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ token }'
+      responses:
+        '200':
+          description: '{ status: ''verified'' }'
+  /books:
+    get:
+      summary: List the signed-in user's books, optional status filter; returns only
+        this user's library.
+      description: List the signed-in user's books, optional status filter; returns
+        only this user's library.
+      operationId: get_books
+      parameters: []
+      responses:
+        '200':
+          description: '{ books: [ ... ] }'
+      security:
+      - bearerAuth: []
+    post:
+      summary: Add a book (from a catalog result or manual); requires a title, defaults
+        status to want_to_read.
+      description: Add a book (from a catalog result or manual); requires a title,
+        defaults status to want_to_read.
+      operationId: post_books
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ title, author?, isbn?, cover_url?, status?, rating?,
+                note? }'
+      responses:
+        '200':
+          description: 201 { book }
+      security:
+      - bearerAuth: []
+  /books/{id}:
+    get:
+      summary: Get one of the user's own books with its status, rating and note.
+      description: Get one of the user's own books with its status, rating and note.
+      operationId: get_books_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: '{ book }'
+      security:
+      - bearerAuth: []
+    patch:
+      summary: Update details, status, rating or note; rejects an empty title; scoped
+        to the owner.
+      description: Update details, status, rating or note; rejects an empty title;
+        scoped to the owner.
+      operationId: patch_books_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: '{ title?, author?, status?, rating?, note? }'
+      responses:
+        '200':
+          description: '{ book }'
+      security:
+      - bearerAuth: []
+    delete:
+      summary: Remove a book with its status, rating and note from the user's library.
+      description: Remove a book with its status, rating and note from the user's
+        library.
+      operationId: delete_books_id
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 204 No Content
+      security:
+      - bearerAuth: []
+  /catalog/search:
+    get:
+      summary: Relay a title or ISBN search to Google Books; returns normalized cover/title/author,
+        or 503 when the catalog is unavaila
+      description: Relay a title or ISBN search to Google Books; returns normalized
+        cover/title/author, or 503 when the catalog is unavailable or rate-limited
+        so the UI offers manual entry.
+      operationId: get_catalog_search
+      parameters: []
+      responses:
+        '200':
+          description: '{ results: [{ title, author, cover_url, isbn }] }'
+      security:
+      - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    users:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        password_hash:
+          type: string
+        email_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - email
+      - password_hash
+      - email_verified
+      - created_at
+    sessions:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        token_hash:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        revoked_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - user_id
+      - token_hash
+      - expires_at
+      - created_at
+    email_tokens:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        token_hash:
+          type: string
+        purpose:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        used_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - user_id
+      - token_hash
+      - purpose
+      - expires_at
+    books:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        owner_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        author:
+          type: string
+        isbn:
+          type: string
+        cover_url:
+          type: string
+        status:
+          type: string
+        rating:
+          type: string
+        note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - owner_id
+      - title
+      - status
+      - created_at
+      - updated_at
