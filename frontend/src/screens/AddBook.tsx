@@ -8,19 +8,42 @@ import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 import { DataList } from "@/blocks";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Input, Label, Select, Empty } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 const { Search, Edit, AlertCircle, CheckCircle } = Icons;
 
 const CATALOG = [
-  { id: "gb-1", title: "Project Hail Mary", author: "Andy Weir", year: 2021, isbn: "9780593135204" },
+  {
+    id: "gb-1",
+    title: "Project Hail Mary",
+    author: "Andy Weir",
+    year: 2021,
+    isbn: "9780593135204",
+  },
   { id: "gb-2", title: "The Martian", author: "Andy Weir", year: 2014, isbn: "9780804139021" },
   { id: "gb-3", title: "Artemis", author: "Andy Weir", year: 2017, isbn: "9780553448122" },
   { id: "gb-4", title: "Piranesi", author: "Susanna Clarke", year: 2020, isbn: "9781635575637" },
-  { id: "gb-5", title: "The Overstory", author: "Richard Powers", year: 2018, isbn: "9780393635522" },
-  { id: "gb-6", title: "Station Eleven", author: "Emily St. John Mandel", year: 2014, isbn: "9780385353304" },
-  { id: "gb-7", title: "Klara and the Sun", author: "Kazuo Ishiguro", year: 2021, isbn: "9780571364879" },
+  {
+    id: "gb-5",
+    title: "The Overstory",
+    author: "Richard Powers",
+    year: 2018,
+    isbn: "9780393635522",
+  },
+  {
+    id: "gb-6",
+    title: "Station Eleven",
+    author: "Emily St. John Mandel",
+    year: 2014,
+    isbn: "9780385353304",
+  },
+  {
+    id: "gb-7",
+    title: "Klara and the Sun",
+    author: "Kazuo Ishiguro",
+    year: 2021,
+    isbn: "9780571364879",
+  },
   { id: "gb-8", title: "Weather", author: "Jenny Offill", year: 2020, isbn: "9780385351102" },
 ];
 
@@ -35,7 +58,11 @@ const BLANK = { title: "", author: "", isbn: "", cover_url: "", status: "want_to
 function Field({ id, label, hint, error, children }) {
   return (
     <div>
-      <Label htmlFor={id} className="block text-xs font-bold uppercase" style={{ letterSpacing: "0.14em", color: brand.primaryColor }}>
+      <Label
+        htmlFor={id}
+        className="block text-xs font-bold uppercase"
+        style={{ letterSpacing: "0.14em", color: brand.primaryColor }}
+      >
         {label}
       </Label>
       {hint ? (
@@ -45,7 +72,11 @@ function Field({ id, label, hint, error, children }) {
       ) : null}
       <div className="mt-1.5">{children}</div>
       {error ? (
-        <p id={id + "-error"} className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold" style={{ color: brand.primaryColor }}>
+        <p
+          id={id + "-error"}
+          className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold"
+          style={{ color: brand.primaryColor }}
+        >
           <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
           {error}
         </p>
@@ -77,11 +108,27 @@ export default function Screen() {
     backgroundColor: brand.backgroundColor,
     color: brand.primaryColor,
   };
-  const solid = { backgroundColor: brand.primaryColor, color: brand.backgroundColor, borderRadius: brand.radius, borderWidth: "2px", borderStyle: "solid", borderColor: brand.primaryColor };
-  const outline = { backgroundColor: brand.backgroundColor, color: brand.primaryColor, borderRadius: brand.radius, borderWidth: "2px", borderStyle: "solid", borderColor: brand.primaryColor };
+  const solid = {
+    backgroundColor: brand.primaryColor,
+    color: brand.backgroundColor,
+    borderRadius: brand.radius,
+    borderWidth: "2px",
+    borderStyle: "solid",
+    borderColor: brand.primaryColor,
+  };
+  const outline = {
+    backgroundColor: brand.backgroundColor,
+    color: brand.primaryColor,
+    borderRadius: brand.radius,
+    borderWidth: "2px",
+    borderStyle: "solid",
+    borderColor: brand.primaryColor,
+  };
 
   const css =
-    ".ob:focus-visible{outline:2px solid " + brand.primaryColor + ";outline-offset:2px}" +
+    ".ob:focus-visible{outline:2px solid " +
+    brand.primaryColor +
+    ";outline-offset:2px}" +
     ".ob-in{animation:ob-in 160ms ease-out both}" +
     "@keyframes ob-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}" +
     "@media (prefers-reduced-motion:reduce){.ob-in{animation:none}}";
@@ -113,7 +160,9 @@ export default function Screen() {
   }
 
   function pick(item) {
-    const book = CATALOG.filter(function (b) { return b.id === item.id; })[0];
+    const book = CATALOG.filter(function (b) {
+      return b.id === item.id;
+    })[0];
     if (!book) return;
     setPicked(book.id);
     setErrors({});
@@ -145,7 +194,9 @@ export default function Screen() {
       return;
     }
     setErrors({});
-    const label = STATUS_OPTIONS.filter(function (s) { return s.value === form.status; })[0].label;
+    const label = STATUS_OPTIONS.filter(function (s) {
+      return s.value === form.status;
+    })[0].label;
     setSaved({ title: form.title.trim(), status: label });
     navigate("book-detail");
   }
@@ -168,19 +219,41 @@ export default function Screen() {
     catalogState === "loading"
       ? "Asking Google Books"
       : catalogState === "error"
-      ? "Lookup unavailable"
-      : results.length + (results.length === 1 ? " result for " : " results for ") + '"' + lastQuery + '"';
+        ? "Lookup unavailable"
+        : results.length +
+          (results.length === 1 ? " result for " : " results for ") +
+          '"' +
+          lastQuery +
+          '"';
 
   return (
-    <div className="min-h-full" style={{ backgroundColor: brand.backgroundColor, color: brand.primaryColor, fontFamily: brand.fontBody }}>
+    <div
+      className="min-h-full"
+      style={{
+        backgroundColor: brand.backgroundColor,
+        color: brand.primaryColor,
+        fontFamily: brand.fontBody,
+      }}
+    >
       <style>{css}</style>
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <header data-wf="b-0-0" className="border-b-2 pb-4" style={{ borderColor: brand.primaryColor }}>
-          <h1 className="text-[32px] font-bold leading-none tracking-tight" style={{ fontFamily: brand.fontHeading }}>
+        <header
+          data-wf="b-0-0"
+          className="border-b-2 pb-4"
+          style={{ borderColor: brand.primaryColor }}
+        >
+          <h1
+            className="text-[32px] font-bold leading-none tracking-tight"
+            style={{ fontFamily: brand.fontHeading }}
+          >
             Add a Book
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: brand.neutralColor }}>
-            Search the catalog to pre-fill a book, or type the details yourself. Nothing reaches your library until you choose Save book.
+          <p
+            className="mt-2 max-w-2xl text-sm leading-relaxed"
+            style={{ color: brand.neutralColor }}
+          >
+            Search the catalog to pre-fill a book, or type the details yourself. Nothing reaches
+            your library until you choose Save book.
           </p>
         </header>
 
@@ -195,16 +268,27 @@ export default function Screen() {
 
         <form onSubmit={runSearch} className="mt-6 grid grid-cols-12 gap-3 sm:gap-4">
           <div data-wf="b-1-0" className="col-span-12 sm:col-span-9">
-            <Label htmlFor="catalog-query" className="block text-xs font-bold uppercase" style={{ letterSpacing: "0.14em" }}>
+            <Label
+              htmlFor="catalog-query"
+              className="block text-xs font-bold uppercase"
+              style={{ letterSpacing: "0.14em" }}
+            >
               Search by title or ISBN
             </Label>
             <div className="relative mt-1.5">
-              <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search
+                size={16}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
               <Input
                 id="catalog-query"
                 name="catalog-query"
                 value={query}
-                onChange={function (e) { setQuery(e.target.value); if (queryError) setQueryError(""); }}
+                onChange={function (e) {
+                  setQuery(e.target.value);
+                  if (queryError) setQueryError("");
+                }}
                 placeholder="Project Hail Mary or 9780593135204"
                 aria-describedby="catalog-query-help"
                 aria-invalid={queryError ? "true" : "false"}
@@ -212,51 +296,102 @@ export default function Screen() {
                 style={inputStyle}
               />
             </div>
-            <p id="catalog-query-help" className="mt-1.5 flex items-start gap-1.5 text-xs" style={{ color: queryError ? brand.primaryColor : brand.neutralColor }}>
-              {queryError ? <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" /> : null}
+            <p
+              id="catalog-query-help"
+              className="mt-1.5 flex items-start gap-1.5 text-xs"
+              style={{ color: queryError ? brand.primaryColor : brand.neutralColor }}
+            >
+              {queryError ? (
+                <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+              ) : null}
               {queryError || "A full title, an author, or a 13 digit ISBN all work."}
             </p>
           </div>
           <div className="col-span-12 sm:col-span-3 sm:pt-[26px]">
-            <Button data-wf="b-1-1" type="submit" className="ob h-11 w-full text-sm font-bold" style={solid}>
+            <Button
+              data-wf="b-1-1"
+              type="submit"
+              className="ob h-11 w-full text-sm font-bold"
+              style={solid}
+            >
               Search catalog
             </Button>
           </div>
         </form>
 
         <section data-wf="b-2-0" className="mt-8" aria-labelledby="catalog-results-h">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 pb-2" style={{ borderColor: brand.primaryColor }}>
-            <h2 id="catalog-results-h" className="text-xs font-bold uppercase" style={{ letterSpacing: "0.18em" }}>
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 pb-2"
+            style={{ borderColor: brand.primaryColor }}
+          >
+            <h2
+              id="catalog-results-h"
+              className="text-xs font-bold uppercase"
+              style={{ letterSpacing: "0.18em" }}
+            >
               Catalog results
             </h2>
-            <span className="text-xs tabular-nums" style={{ color: brand.neutralColor }}>{count}</span>
+            <span className="text-xs tabular-nums" style={{ color: brand.neutralColor }}>
+              {count}
+            </span>
           </div>
 
           {catalogState === "error" ? (
-            <div className="ob-in mt-4 p-4" style={{ borderWidth: "2px", borderStyle: "solid", borderColor: brand.primaryColor, borderLeftWidth: "8px", borderLeftColor: brand.accentColor, borderRadius: brand.radius }}>
+            <div
+              className="ob-in mt-4 p-4"
+              style={{
+                borderWidth: "2px",
+                borderStyle: "solid",
+                borderColor: brand.primaryColor,
+                borderLeftWidth: "8px",
+                borderLeftColor: brand.accentColor,
+                borderRadius: brand.radius,
+              }}
+            >
               <p className="flex items-center gap-2 text-sm font-bold">
                 <AlertCircle size={16} aria-hidden="true" />
                 Catalog lookup is unavailable
               </p>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed" style={{ color: brand.neutralColor }}>
-                Google Books did not answer that request, most likely a rate limit. Your search text is kept. Try again, or type the details in by hand below.
+              <p
+                className="mt-1.5 max-w-xl text-sm leading-relaxed"
+                style={{ color: brand.neutralColor }}
+              >
+                Google Books did not answer that request, most likely a rate limit. Your search text
+                is kept. Try again, or type the details in by hand below.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button type="button" onClick={runSearch} className="ob h-10 px-4 text-sm font-bold" style={solid}>Try search again</Button>
-                <Button type="button" onClick={focusTitle} className="ob h-10 px-4 text-sm font-bold" style={outline}>Enter details by hand</Button>
+                <Button
+                  type="button"
+                  onClick={runSearch}
+                  className="ob h-10 px-4 text-sm font-bold"
+                  style={solid}
+                >
+                  Try search again
+                </Button>
+                <Button
+                  type="button"
+                  onClick={focusTitle}
+                  className="ob h-10 px-4 text-sm font-bold"
+                  style={outline}
+                >
+                  Enter details by hand
+                </Button>
               </div>
             </div>
           ) : catalogState === "empty" ? null : (
             <div className="mt-4">
               <p className="mb-3 text-xs" style={{ color: brand.neutralColor }}>
-                Choose Use these details to copy a result into the form below. You can still change every field.
+                Choose Use these details to copy a result into the form below. You can still change
+                every field.
               </p>
               <DataList
                 items={items}
                 layout="rows"
                 state={catalogState === "loading" ? "loading" : "ready"}
                 actions={[{ key: "use", label: "Use these details" }]}
-                onAction={function (key, item) { pick(item); }}
+                onAction={function (key, item) {
+                  pick(item);
+                }}
                 onItemClick={pick}
                 emptyText="No results found."
               />
@@ -265,12 +400,30 @@ export default function Screen() {
         </section>
 
         {catalogState === "empty" ? (
-          <div data-wf="b-3-0" className="ob-in mt-4 p-6" style={{ borderWidth: "2px", borderStyle: "solid", borderColor: brand.primaryColor, borderRadius: brand.radius }}>
+          <div
+            data-wf="b-3-0"
+            className="ob-in mt-4 p-6"
+            style={{
+              borderWidth: "2px",
+              borderStyle: "solid",
+              borderColor: brand.primaryColor,
+              borderRadius: brand.radius,
+            }}
+          >
             <Empty
               title="No results found. Add the book manually instead."
-              description={'Google Books has nothing for "' + lastQuery + '". The details form below is ready, so type what you know and save it.'}
+              description={
+                'Google Books has nothing for "' +
+                lastQuery +
+                '". The details form below is ready, so type what you know and save it.'
+              }
               action={
-                <Button type="button" onClick={focusTitle} className="ob h-10 px-4 text-sm font-bold" style={solid}>
+                <Button
+                  type="button"
+                  onClick={focusTitle}
+                  className="ob h-10 px-4 text-sm font-bold"
+                  style={solid}
+                >
                   Enter details by hand
                 </Button>
               }
@@ -281,13 +434,24 @@ export default function Screen() {
         <form onSubmit={saveBook} noValidate>
           <section data-wf="b-4-0" className="mt-8" aria-labelledby="book-details-h">
             <div className="border-b-2 pb-2" style={{ borderColor: brand.primaryColor }}>
-              <h2 id="book-details-h" className="text-xs font-bold uppercase" style={{ letterSpacing: "0.18em" }}>
+              <h2
+                id="book-details-h"
+                className="text-xs font-bold uppercase"
+                style={{ letterSpacing: "0.18em" }}
+              >
                 Book details
               </h2>
             </div>
 
             {picked ? (
-              <p className="ob-in mt-4 py-2 pl-3 text-xs font-semibold" style={{ borderLeftWidth: "8px", borderLeftStyle: "solid", borderLeftColor: brand.accentColor }}>
+              <p
+                className="ob-in mt-4 py-2 pl-3 text-xs font-semibold"
+                style={{
+                  borderLeftWidth: "8px",
+                  borderLeftStyle: "solid",
+                  borderLeftColor: brand.accentColor,
+                }}
+              >
                 Pre-filled from the Google Books record. Edit anything before you save.
               </p>
             ) : null}
@@ -300,7 +464,9 @@ export default function Screen() {
                     id="book-title"
                     name="title"
                     value={form.title}
-                    onChange={function (e) { set("title", e.target.value); }}
+                    onChange={function (e) {
+                      set("title", e.target.value);
+                    }}
                     aria-required="true"
                     aria-invalid={errors.title ? "true" : "false"}
                     aria-describedby={errors.title ? "book-title-error" : undefined}
@@ -317,7 +483,9 @@ export default function Screen() {
                     name="isbn"
                     inputMode="numeric"
                     value={form.isbn}
-                    onChange={function (e) { set("isbn", e.target.value); }}
+                    onChange={function (e) {
+                      set("isbn", e.target.value);
+                    }}
                     className="ob h-11 w-full text-sm tabular-nums"
                     style={inputStyle}
                   />
@@ -330,7 +498,9 @@ export default function Screen() {
                     id="book-author"
                     name="author"
                     value={form.author}
-                    onChange={function (e) { set("author", e.target.value); }}
+                    onChange={function (e) {
+                      set("author", e.target.value);
+                    }}
                     className="ob h-11 w-full text-sm"
                     style={inputStyle}
                   />
@@ -343,7 +513,9 @@ export default function Screen() {
                     id="book-status"
                     name="status"
                     value={form.status}
-                    onChange={function (e) { set("status", e.target.value); }}
+                    onChange={function (e) {
+                      set("status", e.target.value);
+                    }}
                     options={STATUS_OPTIONS}
                     className="ob h-11 w-full text-sm"
                     style={inputStyle}
@@ -351,13 +523,19 @@ export default function Screen() {
                 </Field>
               </div>
               <div className="col-span-12">
-                <Field id="book-cover" label="Cover URL" hint="Optional. A link to the cover image.">
+                <Field
+                  id="book-cover"
+                  label="Cover URL"
+                  hint="Optional. A link to the cover image."
+                >
                   <Input
                     data-wf="i-4-0-3"
                     id="book-cover"
                     name="cover_url"
                     value={form.cover_url}
-                    onChange={function (e) { set("cover_url", e.target.value); }}
+                    onChange={function (e) {
+                      set("cover_url", e.target.value);
+                    }}
                     placeholder="https://books.google.com/covers/..."
                     className="ob h-11 w-full text-sm"
                     style={inputStyle}
@@ -369,12 +547,23 @@ export default function Screen() {
 
           <div className="mt-6 grid grid-cols-12 gap-3 sm:gap-4">
             <div className="col-span-12 sm:col-span-6">
-              <Button data-wf="b-5-0" type="submit" className="ob h-12 w-full text-sm font-bold" style={solid}>
+              <Button
+                data-wf="b-5-0"
+                type="submit"
+                className="ob h-12 w-full text-sm font-bold"
+                style={solid}
+              >
                 Save book
               </Button>
             </div>
             <div className="col-span-12 sm:col-span-6">
-              <Button data-wf="b-5-1" type="button" onClick={onCancel} className="ob h-12 w-full text-sm font-bold" style={outline}>
+              <Button
+                data-wf="b-5-1"
+                type="button"
+                onClick={onCancel}
+                className="ob h-12 w-full text-sm font-bold"
+                style={outline}
+              >
                 Cancel
               </Button>
             </div>

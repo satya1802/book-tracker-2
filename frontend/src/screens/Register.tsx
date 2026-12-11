@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its JS runtime contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import React from "react";
 
 import * as UI from "@/lib/ui";
@@ -7,9 +7,8 @@ import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Input, Label } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 const { Check, AlertCircle, CheckCircle } = Icons;
 
 const PRODUCT = "Shelfmark";
@@ -73,7 +72,9 @@ export default function Screen() {
     const t = setTimeout(() => {
       if (REGISTERED.includes(values.email.trim().toLowerCase())) {
         setStatus("idle");
-        setFormError("That email already has a Shelfmark account. Sign in instead, or register another address.");
+        setFormError(
+          "That email already has a Shelfmark account. Sign in instead, or register another address.",
+        );
         const el = refs.current.email;
         if (el) el.focus();
       } else {
@@ -99,7 +100,8 @@ export default function Screen() {
     const next = {};
     const email = values.email.trim();
     if (!email) next.email = "Enter the email address you want to sign in with.";
-    else if (!EMAIL_RE.test(email)) next.email = "That isn't a complete email address. Check the @ and the domain.";
+    else if (!EMAIL_RE.test(email))
+      next.email = "That isn't a complete email address. Check the @ and the domain.";
     if (!values.password) next.password = "Choose a password of at least 10 characters.";
     else if (values.password.length < 10)
       next.password = "Too short: " + values.password.length + " of 10 characters.";
@@ -133,13 +135,23 @@ export default function Screen() {
   return (
     <div
       className="min-h-screen w-full"
-      style={{ backgroundColor: brand.backgroundColor, color: brand.primaryColor, fontFamily: brand.fontBody }}
+      style={{
+        backgroundColor: brand.backgroundColor,
+        color: brand.primaryColor,
+        fontFamily: brand.fontBody,
+      }}
     >
       <style>{css}</style>
 
-      <div className="flex items-baseline justify-between border-b-2 px-6 py-4 lg:px-12" style={rule}>
+      <div
+        className="flex items-baseline justify-between border-b-2 px-6 py-4 lg:px-12"
+        style={rule}
+      >
         <span className="text-[13px] font-bold uppercase tracking-[0.34em]">{PRODUCT}</span>
-        <span className="text-[12px] uppercase tracking-[0.16em]" style={{ color: brand.neutralColor }}>
+        <span
+          className="text-[12px] uppercase tracking-[0.16em]"
+          style={{ color: brand.neutralColor }}
+        >
           Private reading log
         </span>
       </div>
@@ -154,7 +166,11 @@ export default function Screen() {
             >
               Create your account
             </h1>
-            <p data-wf="b-1-0" className="mt-4 max-w-[46ch] text-[15px] leading-[1.6]" style={{ color: brand.neutralColor }}>
+            <p
+              data-wf="b-1-0"
+              className="mt-4 max-w-[46ch] text-[15px] leading-[1.6]"
+              style={{ color: brand.neutralColor }}
+            >
               Your library is private. Only you can see the books you add.
             </p>
 
@@ -164,7 +180,12 @@ export default function Screen() {
                   <div
                     className="sm-in mb-6 flex gap-3 border-2 p-4"
                     role="alert"
-                    style={{ ...rule, borderLeftWidth: 6, borderLeftColor: brand.accentColor, borderRadius: brand.radius }}
+                    style={{
+                      ...rule,
+                      borderLeftWidth: 6,
+                      borderLeftColor: brand.accentColor,
+                      borderRadius: brand.radius,
+                    }}
                   >
                     <AlertCircle className="mt-[2px] h-4 w-4 shrink-0" aria-hidden="true" />
                     <div className="text-[14px] leading-[1.55]">
@@ -193,8 +214,12 @@ export default function Screen() {
                       <CheckCircle className="h-5 w-5" aria-hidden="true" />
                       <h2 className="text-[18px] font-bold tracking-[-0.01em]">Account created</h2>
                     </div>
-                    <p className="mt-3 text-[14px] leading-[1.6]" style={{ color: brand.neutralColor }}>
-                      You're signed in as <span style={{ color: brand.primaryColor }}>{values.email.trim()}</span>. Your
+                    <p
+                      className="mt-3 text-[14px] leading-[1.6]"
+                      style={{ color: brand.neutralColor }}
+                    >
+                      You're signed in as{" "}
+                      <span style={{ color: brand.primaryColor }}>{values.email.trim()}</span>. Your
                       library is empty: the first book you add starts the log.
                     </p>
                   </div>
@@ -207,7 +232,10 @@ export default function Screen() {
                           <Label htmlFor={"reg-" + f.key} className={label}>
                             {f.label}
                           </Label>
-                          <p className="mt-1 text-[13px] leading-[1.5]" style={{ color: brand.neutralColor }}>
+                          <p
+                            className="mt-1 text-[13px] leading-[1.5]"
+                            style={{ color: brand.neutralColor }}
+                          >
                             {f.hint}
                           </p>
                           <Input
@@ -224,7 +252,10 @@ export default function Screen() {
                             disabled={busy}
                             aria-invalid={err ? "true" : "false"}
                             aria-describedby={err ? "err-" + f.key : undefined}
-                            className={"sm-ctl mt-2 h-11 w-full border-2 bg-transparent px-3 text-[15px] outline-none disabled:opacity-60" + (err ? " border-l-[6px]" : "")}
+                            className={
+                              "sm-ctl mt-2 h-11 w-full border-2 bg-transparent px-3 text-[15px] outline-none disabled:opacity-60" +
+                              (err ? " border-l-[6px]" : "")
+                            }
                             style={{
                               borderColor: brand.primaryColor,
                               borderLeftColor: err ? brand.accentColor : brand.primaryColor,
@@ -233,11 +264,18 @@ export default function Screen() {
                             }}
                           />
                           {f.key === "password" && !err ? (
-                            <p className="mt-2 flex items-center gap-2 text-[13px]" style={{ color: brand.neutralColor }}>
+                            <p
+                              className="mt-2 flex items-center gap-2 text-[13px]"
+                              style={{ color: brand.neutralColor }}
+                            >
                               {tenMet ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
                               <span>
                                 At least 10 characters
-                                {tenMet ? " (met)" : values.password ? ": " + values.password.length + " so far" : ""}
+                                {tenMet
+                                  ? " (met)"
+                                  : values.password
+                                    ? ": " + values.password.length + " so far"
+                                    : ""}
                               </span>
                             </p>
                           ) : null}
@@ -246,7 +284,10 @@ export default function Screen() {
                               id={"err-" + f.key}
                               className="sm-in mt-2 flex items-start gap-2 text-[13px] leading-[1.5]"
                             >
-                              <AlertCircle className="mt-[2px] h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <AlertCircle
+                                className="mt-[2px] h-3.5 w-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
                               <span>{err}</span>
                             </p>
                           ) : null}
@@ -289,8 +330,14 @@ export default function Screen() {
                   </Button>
                 )}
                 {busy ? (
-                  <div className="mt-2 h-[2px] w-full overflow-hidden" style={{ backgroundColor: "rgba(17,17,17,0.12)" }}>
-                    <div className="sm-bar h-full w-1/3" style={{ backgroundColor: brand.accentColor }} />
+                  <div
+                    className="mt-2 h-[2px] w-full overflow-hidden"
+                    style={{ backgroundColor: "rgba(17,17,17,0.12)" }}
+                  >
+                    <div
+                      className="sm-bar h-full w-1/3"
+                      style={{ backgroundColor: brand.accentColor }}
+                    />
                   </div>
                 ) : null}
                 {done ? (
@@ -309,7 +356,10 @@ export default function Screen() {
                 style={{ color: brand.neutralColor }}
               >
                 Already have an account?{" "}
-                <span className="ml-1 font-bold underline underline-offset-4" style={{ color: brand.primaryColor }}>
+                <span
+                  className="ml-1 font-bold underline underline-offset-4"
+                  style={{ color: brand.primaryColor }}
+                >
                   Sign in
                 </span>
               </button>

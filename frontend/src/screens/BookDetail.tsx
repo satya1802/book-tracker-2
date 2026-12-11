@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its JS runtime contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import React from "react";
 
 import * as UI from "@/lib/ui";
@@ -7,9 +7,8 @@ import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const { Button, Input, Textarea, Label } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 const { Check, Trash, ArrowLeft, AlertCircle, CheckCircle } = Icons;
 
 const BOOK = {
@@ -128,7 +127,11 @@ export default function Screen() {
         }}
       />
       {errors[key] ? (
-        <p id={"e-" + key} className="mt-2 flex items-start gap-2 text-[13px] font-medium" style={{ color: ink }}>
+        <p
+          id={"e-" + key}
+          className="mt-2 flex items-start gap-2 text-[13px] font-medium"
+          style={{ color: ink }}
+        >
           <AlertCircle size={14} aria-hidden="true" className="mt-[2px] shrink-0" />
           {errors[key]}
         </p>
@@ -137,7 +140,10 @@ export default function Screen() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6" style={{ fontFamily: brand.fontBody, color: ink, backgroundColor: brand.backgroundColor }}>
+    <div
+      className="mx-auto max-w-5xl px-4 py-6 sm:px-6"
+      style={{ fontFamily: brand.fontBody, color: ink, backgroundColor: brand.backgroundColor }}
+    >
       <style>{`
         @keyframes bt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
         .bt-in { animation: bt-in 160ms ease-out both; }
@@ -189,11 +195,17 @@ export default function Screen() {
                 />
               ) : (
                 <div className="flex aspect-[2/3] w-full flex-col justify-between p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: quiet }}>
+                  <p
+                    className="text-[10px] font-bold uppercase tracking-[0.2em]"
+                    style={{ color: quiet }}
+                  >
                     No cover loaded
                   </p>
                   <div>
-                    <p className="text-[20px] font-bold leading-tight tracking-[-0.02em]" style={{ fontFamily: brand.fontHeading }}>
+                    <p
+                      className="text-[20px] font-bold leading-tight tracking-[-0.02em]"
+                      style={{ fontFamily: brand.fontHeading }}
+                    >
                       {form.title.trim() || "Untitled"}
                     </p>
                     <div className="my-3 h-[2px] w-10" style={{ backgroundColor: accent }} />
@@ -293,7 +305,10 @@ export default function Screen() {
                     );
                   })}
                 </div>
-                <p className="text-[13px]" style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}>
+                <p
+                  className="text-[13px]"
+                  style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}
+                >
                   {rating ? rating + " of 5" : "Not rated yet"}
                 </p>
                 <Button
@@ -334,7 +349,10 @@ export default function Screen() {
                 className="mt-2 w-full rounded-[2px] border-2 bg-white p-3 text-[15px] leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ borderColor: ink, color: ink, outlineColor: ink }}
               />
-              <p className="mt-2 text-right text-[12px]" style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}>
+              <p
+                className="mt-2 text-right text-[12px]"
+                style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}
+              >
                 {note.length} / {NOTE_MAX}
               </p>
             </div>
@@ -342,25 +360,41 @@ export default function Screen() {
         </section>
 
         {/* Row 4 */}
-        <p data-wf="b-3-0" className="mt-6 text-[12px]" style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}>
+        <p
+          data-wf="b-3-0"
+          className="mt-6 text-[12px]"
+          style={{ color: quiet, fontVariantNumeric: "tabular-nums" }}
+        >
           {"Added " + BOOK.created_at + " · Last updated " + updatedAt}
         </p>
 
         {phase === "error" ? (
-          <p className="bt-in mt-4 flex items-start gap-2 border-2 p-3 text-[14px] font-medium" style={{ borderColor: accent }}>
+          <p
+            className="bt-in mt-4 flex items-start gap-2 border-2 p-3 text-[14px] font-medium"
+            style={{ borderColor: accent }}
+          >
             <AlertCircle size={16} aria-hidden="true" className="mt-[2px] shrink-0" />
-            Nothing was saved. Fix the fields marked below the labels, then press Save changes again. Your typing is still here.
+            Nothing was saved. Fix the fields marked below the labels, then press Save changes
+            again. Your typing is still here.
           </p>
         ) : null}
         {phase === "saved" ? (
-          <p role="status" className="bt-in mt-4 flex items-start gap-2 border-2 p-3 text-[14px] font-medium" style={{ borderColor: ink }}>
+          <p
+            role="status"
+            className="bt-in mt-4 flex items-start gap-2 border-2 p-3 text-[14px] font-medium"
+            style={{ borderColor: ink }}
+          >
             <CheckCircle size={16} aria-hidden="true" className="mt-[2px] shrink-0" />
             Changes saved. Only you can see this book.
           </p>
         ) : null}
         {dirty && phase !== "saving" ? (
           <p className="mt-4 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em]">
-            <span aria-hidden="true" className="inline-block h-3 w-3" style={{ backgroundColor: accent }} />
+            <span
+              aria-hidden="true"
+              className="inline-block h-3 w-3"
+              style={{ backgroundColor: accent }}
+            />
             Unsaved changes
           </p>
         ) : null}
@@ -373,7 +407,12 @@ export default function Screen() {
               data-wf="b-4-0"
               disabled={phase === "saving" || (!dirty && phase !== "error")}
               className="h-12 w-full rounded-[2px] border-2 text-[14px] font-bold uppercase tracking-[0.12em] transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{ backgroundColor: ink, borderColor: ink, color: brand.backgroundColor, outlineColor: ink }}
+              style={{
+                backgroundColor: ink,
+                borderColor: ink,
+                color: brand.backgroundColor,
+                outlineColor: ink,
+              }}
             >
               {phase === "saving" ? "Saving…" : "Save changes"}
             </Button>
@@ -413,11 +452,17 @@ export default function Screen() {
             className="bt-in w-full max-w-md rounded-[2px] border-2 bg-white p-5 shadow-2xl"
             style={{ borderColor: ink }}
           >
-            <h2 id="rm-title" className="text-[20px] font-bold tracking-[-0.01em]" style={{ fontFamily: brand.fontHeading }}>
+            <h2
+              id="rm-title"
+              className="text-[20px] font-bold tracking-[-0.01em]"
+              style={{ fontFamily: brand.fontHeading }}
+            >
               Remove this book?
             </h2>
             <p id="rm-desc" className="mt-2 text-[14px] leading-relaxed" style={{ color: quiet }}>
-              {"“" + (form.title.trim() || "This book") + "” will leave your library. Its status, rating and note will be deleted. This cannot be undone."}
+              {"“" +
+                (form.title.trim() || "This book") +
+                "” will leave your library. Its status, rating and note will be deleted. This cannot be undone."}
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
               <Button
@@ -436,7 +481,12 @@ export default function Screen() {
                 data-wf="i-5-0-1"
                 onClick={() => navigate("library")}
                 className="h-11 rounded-[2px] border-2 px-5 text-[13px] font-bold uppercase tracking-[0.12em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                style={{ backgroundColor: ink, borderColor: ink, color: brand.backgroundColor, outlineColor: ink }}
+                style={{
+                  backgroundColor: ink,
+                  borderColor: ink,
+                  color: brand.backgroundColor,
+                  outlineColor: ink,
+                }}
               >
                 Remove book
               </Button>
